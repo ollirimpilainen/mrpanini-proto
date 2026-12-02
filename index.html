@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&amp;display=swap">
 <style>
-@font-face{font-family:Monaz;src:url(https://mrpanini.fi/app/themes/mrpanini-fi/dist/fonts/monaz/Monaz-Regular.ttf) format("truetype");font-display:swap}
-@font-face{font-family:Gelica;src:url(https://mrpanini.fi/app/themes/mrpanini-fi/dist/fonts/gelica/gelica-regular.otf) format("opentype");font-display:swap}
+@font-face{font-family:Monaz;src:url(https://mrpanini.fi/app/themes/mrpanini-fi/build/fonts/monaz/Monaz-Regular.ttf) format("truetype");font-display:swap}
+@font-face{font-family:Gelica;src:url(https://mrpanini.fi/app/themes/mrpanini-fi/build/fonts/gelica/gelica-regular.otf) format("opentype");font-display:swap}
 body{margin:0;background:#fff4d5;color:#1c1111;font-family:Poppins,system-ui,sans-serif;font-weight:500}
 a{color:#3d0014}a:hover{color:#cc1717}
 .mp-wrap{max-width:1300px;margin:0 auto;padding:0 clamp(16px,4vw,48px);box-sizing:border-box}
@@ -115,33 +115,45 @@ a{color:#3d0014}a:hover{color:#cc1717}
 @keyframes icUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @media (max-width:767px){.ic{grid-template-columns:minmax(0,1fr);padding:64px 16px;gap:32px}.ic-core{height:380px}}
 
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:var(--sh-h)}
+:root{--sh-h:112px}
+.sh{position:sticky;top:0;z-index:10;background:#fff4d5;color:#1c1111;padding:18px 0;box-sizing:border-box;height:var(--sh-h)}
+.sh-in{max-width:1350px;margin:0 auto;padding:0 33.75px;box-sizing:border-box;height:76px;display:flex;align-items:center;gap:0}
+.sh-logo{margin-right:auto;display:block}.sh-logo img{width:76px;height:76px;display:block}
+.sh-nav{display:flex;align-items:center}
+.sh-nav a,.sh-lang a{font-family:Gelica,Georgia,serif;font-weight:700;font-size:15px;line-height:15px;text-transform:uppercase;color:#20201f;text-decoration:none}
+.sh-nav a{position:relative;padding:12.6px 18px}
+.sh-nav a::before{content:"";position:absolute;left:18px;right:18px;bottom:6px;border-bottom:2px solid transparent;transition:border-color .3s}
+.sh-nav a.on::before,.sh-nav a:hover::before{border-color:#ffc72c}
+.sh-nav a:hover{color:#20201f}
+.sh-lang{border-left:2px solid #1c1111;margin-left:9px;padding-left:9px}
+.sh-lang a{display:inline-flex;align-items:center;gap:6px;padding:9px 9px 9px 18px;color:#1c1111}
+.sh-burger{display:none;width:44px;height:44px;border:0;background:none;cursor:pointer;position:relative}
+.sh-burger span,.sh-burger span::before,.sh-burger span::after{position:absolute;left:10px;width:24px;height:2px;background:#1c1111;content:""}
+.sh-burger span{top:21px}.sh-burger span::before{top:-7px;left:0}.sh-burger span::after{top:7px;left:0}
+@media (max-width:1023px){:root{--sh-h:88px}.sh{padding:12px 0}.sh-in{height:64px;padding:0 16px}.sh-logo img{width:64px;height:64px}.sh-nav,.sh-lang{display:none}.sh-burger{display:block}}
+
 #kiitos[hidden],#lomake[hidden]{display:none !important}
 </style>
 </head>
 <body>
 <div style="background:#fff4d5;min-height:100%">
 
-<div style="background:#3d0014;color:#fff4d5;font-size:13px;padding:8px 0">
-<div class="mp-wrap" style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center">
-<span><strong>Prototyyppi:</strong> uuden jälleenmyyjäsivun rakenne ja käyttäjäpolku. Valitse segmentti, niin pääset sen omalle sivulle.</span>
-<span>⚠ = vahvistettava asiakkaalta</span>
-</div>
-</div>
-
-<header style="border-bottom:1px solid rgba(61,0,20,.12)">
-<div class="mp-wrap" style="display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:100px;flex-wrap:wrap">
-<a href="./" aria-label="Mr. Panini etusivu"><img src="kuvat/mrpanini-logo.png" alt="Mr. Panini" style="width:76px;height:76px;display:block"></a>
-<nav aria-label="Päävalikko" style="display:flex;gap:28px;flex-wrap:wrap;font-family:Gelica,Georgia,serif;font-weight:700;text-transform:uppercase;letter-spacing:.64px;font-size:14px">
-<a href="#" style="text-decoration:none">Tuotteet</a>
-<a href="#" style="text-decoration:none">Meistä</a>
-<a href="#" style="text-decoration:none">Yhteystiedot</a>
-<a href="./" aria-current="page" style="text-decoration:none;color:#cc1717;box-shadow:inset 0 -2px 0 #cc1717;padding-bottom:4px">Jälleenmyyjäksi</a>
+<header class="sh">
+<div class="sh-in">
+<a href="./" class="sh-logo" aria-label="Mr. Panini etusivu"><img src="kuvat/mrpanini-logo.png" alt="Mr. Panini"></a>
+<nav class="sh-nav" aria-label="Päävalikko">
+<a href="https://mrpanini.fi/tuotteet/">Tuotteet</a>
+<a href="https://mrpanini.fi/tarina/">Meistä</a>
+<a href="https://mrpanini.fi/yhteystiedot/">Yhteystiedot</a>
+<a href="./" class="on" aria-current="page">Jälleenmyyjäksi</a>
 </nav>
+<div class="sh-lang"><a href="#">FI<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a></div>
+<button type="button" class="sh-burger" aria-label="Valikko"><span></span></button>
 </div>
 </header>
 
-<section aria-labelledby="hero-h" style="position:relative;height:820px;min-height:560px;background:#1c1111;overflow:hidden">
+<section aria-labelledby="hero-h" style="position:relative;height:calc(100vh - var(--sh-h));height:calc(100svh - var(--sh-h));min-height:480px;background:#1c1111;overflow:hidden">
 <div class="hv" id="hv" aria-hidden="true"><div class="hv-f " style="animation-delay:-1.5s"><img src="kuvat/panini-levea.jpg" alt=""></div><div class="hv-f alt" style="animation-delay:4s"><img src="kuvat/kahvilat.jpg" alt=""></div><div class="hv-f " style="animation-delay:8s"><img src="kuvat/baarit.jpg" alt=""></div><div class="hv-f alt" style="animation-delay:12s"><img src="kuvat/kioskit.jpg" alt=""></div><div class="hv-f " style="animation-delay:16s"><img src="kuvat/liikunta.jpg" alt=""></div><div class="hv-f alt" style="animation-delay:20s"><img src="kuvat/tapahtumat.jpg" alt=""></div><div class="hv-f " style="animation-delay:24s"><img src="kuvat/matkailu.jpg" alt=""></div><span class="hv-shade"></span></div>
 <span class="hv-tag">Esimerkkivideo kuvista. Varsinainen video kuvataan.</span>
 <div class="mp-wrap" style="position:relative;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:clamp(32px,4vw,56px)">
