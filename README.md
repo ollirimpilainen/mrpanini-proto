@@ -1,6 +1,12 @@
-# Mr. Panini – Jälleenmyyjäksi-sivun prototyyppi
+# Mr. Panini, Jälleenmyyjäksi-prototyyppi
 
-Klikattava HTML-prototyyppi uudistetusta sivusta https://mrpanini.fi/jalleenmyyjaksi/. Avaa `index.html` suoraan selaimessa. Prototyyppi ei vaadi build-vaihetta, ja CSS ja JS ovat inline.
+**Versio 2 (`index.html`):** etusivu koottuna Claude Design -canvaksen valinnoista: hero, ingressi, Valmis tuote ja tunnettu brändi, segmenttivalinta, inspiraatio, tilaus ja yhteydenotto. Kuvat ovat kansiossa `kuvat/`. Segmenttisivut tulevat seuraavaksi, ja siihen asti segmenttikortit vievät sivun segmenttiosioon.
+
+**Versio 1 (`v1.html`):** lokakuun ensimmäinen prototyyppi, josta kertoo alla oleva kuvaus.
+
+## Versio 1
+
+Klikattava HTML-prototyyppi uudistetusta sivusta https://mrpanini.fi/jalleenmyyjaksi/. Avaa `v1.html` suoraan selaimessa. Prototyyppi ei vaadi build-vaihetta, ja CSS ja JS ovat inline.
 
 ## Mitä tehtiin
 
